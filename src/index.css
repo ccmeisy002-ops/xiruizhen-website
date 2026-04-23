@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 166 100% 97%;
+    --foreground: 170 59% 18%;
+    --card: 0 0% 100%;
+    --card-foreground: 170 59% 18%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 170 59% 18%;
+    --primary: 197 93% 37%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 187 79% 52%;
+    --secondary-foreground: 170 59% 18%;
+    --muted: 166 60% 92%;
+    --muted-foreground: 170 30% 45%;
+    --accent: 166 60% 90%;
+    --accent-foreground: 170 59% 18%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 166 40% 85%;
+    --input: 166 40% 85%;
+    --ring: 197 93% 37%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Noto Sans SC', 'Figtree', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Figtree', 'Noto Sans SC', sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+
+  .glass-dark {
+    background: rgba(8, 145, 178, 0.12);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(34, 211, 238, 0.2);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #0891B2 0%, #22D3EE 50%, #22C55E 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-brand-gradient {
+    background: linear-gradient(135deg, #F0FDFA 0%, #CCFBF1 40%, #CFFAFE 100%);
+  }
+
+  .bg-hero-gradient {
+    background: radial-gradient(ellipse at 60% 20%, rgba(34, 211, 238, 0.25) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(8, 145, 178, 0.2) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(34, 197, 94, 0.15) 0%, transparent 50%),
+                linear-gradient(135deg, #F0FDFA 0%, #ECFDF5 50%, #F0FDFA 100%);
+  }
+
+  .floating-blob {
+    border-radius: 60% 40% 50% 50% / 40% 50% 60% 50%;
+    animation: blobMorph 8s ease-in-out infinite;
+  }
+
+  .card-hover {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(8, 145, 178, 0.15);
+  }
+}
+
+@keyframes blobMorph {
+  0%, 100% { border-radius: 60% 40% 50% 50% / 40% 50% 60% 50%; }
+  25% { border-radius: 40% 60% 60% 40% / 60% 40% 40% 60%; }
+  50% { border-radius: 50% 50% 40% 60% / 50% 60% 40% 50%; }
+  75% { border-radius: 55% 45% 55% 45% / 45% 55% 45% 55%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delay {
+  animation: float 6s ease-in-out 2s infinite;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.7s ease-out forwards;
+}
+
+.animate-fade-in-up-delay {
+  animation: fadeInUp 0.7s ease-out 0.2s both;
+}
+
+.animate-fade-in-up-delay-2 {
+  animation: fadeInUp 0.7s ease-out 0.4s both;
+}
+
+.animate-fade-in-up-delay-3 {
+  animation: fadeInUp 0.7s ease-out 0.6s both;
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, #0891B2 0%, #22D3EE 30%, #22C55E 60%, #0891B2 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F0FDFA;
+}
+::-webkit-scrollbar-thumb {
+  background: #0891B2;
+  border-radius: 4px;
+}
